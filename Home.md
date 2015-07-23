@@ -1,4 +1,4 @@
-# Welcome to the APERTURE Wiki #
+# Welcome to the APERTURE Wiki
 
 This wiki contains the latest documentation for the APERTURE toolbox.
 
