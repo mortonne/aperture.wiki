@@ -9,7 +9,7 @@
     * [Statistics](Statistics)
   * [Batch Processing](BatchProcessing)
   * [Importing](Importing)
-    * [Raw Data](RawData)
+    * [Raw Data](RawImport)
     * [EEGLAB](EEGLAB)
     * [fieldtrip](fieldTrip)
   * [Statistics](Statistics)
