@@ -12,13 +12,14 @@ an EEG experiment, there will also be a `chan` structure to keep track
 of information about each electrode.  See below for an explanation of
 each field.
 
-| Field | Type | Description |
-| experiment | string | name of the experiment |
-| recordingType | string | type of recording, if applicable (e.g. EEG, fMRI, ECoG) |
-| resDir | string | path to the directory where results of analyses will be saved |
-| file | string | path to the MAT-file where this object is saved |
-| lastUpdate | string | last time this object was saved |
-| subj | struct | vector structure containing information about subjects (see below) |
+Field         | Type   | Description
+------------- | ------ | -----------
+experiment    | string | name of the experiment
+recordingType | string | type of recording, if applicable (e.g. EEG, fMRI, ECoG)
+resDir        | string | path to the directory where results of analyses will be saved
+file          | string | path to the MAT-file where this object is saved
+lastUpdate    | string | last time this object was saved
+subj          | struct | vector structure containing information about subjects (see below)
 
 # Display
 
@@ -57,11 +58,12 @@ a specific backup later.  Use `exp_log` to see a list of backups, and
 Information about the subjects who have run in the experiment is
 stored in a vector structure called `subj`:
 
-| Field | Type | Description |
-| id | string | identifier of the subject |
-| dir | string | (optional) path to the directory where raw data is saved |
-| sess | struct | (optional) vector structure with "number" and "dir" fields for each session |
-| chan | struct | (optional) vector structure containing electrode information |
+Field | Type   | Description
+----- | ------ | -----------
+id    | string | identifier of the subject
+dir   | string | (optional) path to the directory where raw data is saved
+sess  | struct | (optional) vector structure with "number" and "dir" fields for each session
+chan  | struct | (optional) vector structure containing electrode information
 
 Generally, subj structs can be made automatically using
 `get_sessdirs`, and electrode information can be imported using
