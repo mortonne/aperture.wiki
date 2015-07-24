@@ -69,7 +69,7 @@ open a matlabpool first) to run subjects in parallel.
 
 ### Writing Your Own Operations
 
-All toolbox operations function call to handle saving out pattern matrices and associated dimensions information. Your function should contain a subfunction that is input to as a function handle. will run the function and handle the saving/renaming of the output pattern. See for an example of how to write an operation function.
+All toolbox operations function call `mod_pattern` to handle saving out pattern matrices and associated dimensions information. Your function should contain a subfunction that is input to `mod_pattern` as a function handle. `mod_pattern` will run the function and handle the saving/renaming of the output pattern. See `bin_pattern` for an example of how to write an operation function.
 
 ## Specification
 
