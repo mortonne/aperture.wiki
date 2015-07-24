@@ -1,5 +1,3 @@
-# Exporting
-
 Aperture supports limited interfacing with other toolboxes:
 
 Toolbox       | Common Uses
