@@ -1,5 +1,3 @@
-# Patterns
-
 ## Creation
 
 Patterns hold segmented EEG data, either raw traces or time-frequency
