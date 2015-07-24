@@ -1,5 +1,3 @@
-# Experiments
-
 The experiment, or `exp` structure holds basic information about your
 experiment in a standard format. Once you have created an `exp`
 structure that points to your data, you can begin creating
