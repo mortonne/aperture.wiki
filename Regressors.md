@@ -25,7 +25,9 @@ or NaN (to indicate events where that regressor is undefined).  For
 example, if you have two conditions that alternate, and there are ten
 events, your regressor for those conditions would be:
 
-	reg = [1 2 1 2 1 2 1 2 1 2];
+```matlab
+reg = [1 2 1 2 1 2 1 2 1 2];
+```
 
 This simply labels each event as belonging to one of two different conditions.
 
@@ -41,12 +43,13 @@ regressor.  The field must contain numeric, logical, or char data.  It
 will be translated into sequential integers, which label each unique
 value of the field.  For example:
 
-	>> events = struct('condition', {'A' 'B' 'B' 'A' 'A' 'A' 'B'});
-	>> [index, levels] = make_event_index(events, 'condition')
+```matlab
+>> events = struct('condition', {'A' 'B' 'B' 'A' 'A' 'A' 'B'});
+>> [index, levels] = make_event_index(events, 'condition')
 
-	index =
+index =
 
-	 1
+     1
      2
      2
      1
@@ -54,11 +57,11 @@ value of the field.  For example:
      1
      2
 
-
-	levels = 
+levels = 
 
      'A'
      'B'
+```
 
 The 'A' and 'B' conditions are translated into 1 and 2 in the output
 regressor, here referred to as an "index".  The `levels` output gives
@@ -88,12 +91,14 @@ array the same length as events; elements that are true specify events
 that should be included in the filter.  For example, if I want to
 include only condition A events:
 
-	>> events = struct('condition', {'A' 'B' 'B' 'A' 'A' 'A' 'B'});                            
-	>> inStruct(events, 'strcmp(condition, ''A'')')
+```matlab
+>> events = struct('condition', {'A' 'B' 'B' 'A' 'A' 'A' 'B'});                            
+>> inStruct(events, 'strcmp(condition, ''A'')')
 
-	ans =
+    ans =
 
       1     0     0     1     1     1     0
+```
 
 The expression, `'strcmp(condition, ''A'')'`, is evaluated for each
 event.  The output of `inStruct` is a logical array that is true for
@@ -101,12 +106,14 @@ events that matched the expression.
 
 What `inStruct` is doing internally is similar to the following:
 
-	>> conditions = {events.condition}; % get a cell array of strings with condition labels
-	>> strcmp(conditions, 'A') % get events for which condition is "A"
+```matlab
+>> conditions = {events.condition}; % get a cell array of strings with condition labels
+>> strcmp(conditions, 'A') % get events for which condition is "A"
 
-	ans =
+    ans =
 
      1     0     0     1     1     1     0
+```
 
 Event filters are often used to grab subsets of an events structure,
 using `filterStruct`.  The next section illustrates how to use event
@@ -117,23 +124,24 @@ filters to create a regressor.
 Say I want to compare condition A and B events, but I only want to
 include correct events:
 
-	>> events = struct('condition', {'A' 'B' 'B' 'A' 'A' 'A' 'B'}, 'correct', {1 1 0 0 1 1 0});
-	>> disp_events(events)
-		condition correct 
-		A         1
-		B         1
-		B         0
-		A         0
-		A         1
-		A         1
-		B         0
+```matlab
+>> events = struct('condition', {'A' 'B' 'B' 'A' 'A' 'A' 'B'}, 'correct', {1 1 0 0 1 1 0});
+>> disp_events(events)
+	condition correct 
+	A         1
+	B         1
+	B         0
+	A         0
+	A         1
+	A         1
+	B         0
 
-	>> reg_def = {'strcmp(condition, ''A'') & correct==1', 'strcmp(condition, ''B'') & correct==1'};
-	>> [index, levels] = make_event_index(events, reg_def)
+>> reg_def = {'strcmp(condition, ''A'') & correct==1', 'strcmp(condition, ''B'') & correct==1'};
+>> [index, levels] = make_event_index(events, reg_def)
 
-	index =
+    index =
 
-	   1
+       1
        2
      NaN
      NaN
@@ -141,10 +149,11 @@ include correct events:
        1
      NaN
 
-	levels = 
+levels = 
 
        'strcmp(condition, 'A') & correct==1'
        'strcmp(condition, 'B') & correct==1'
+```
 
 Here, `reg_def` is a cell array, where each cell contains an event
 filter.  The events for which `reg_def{1}` is true correspond to
@@ -170,35 +179,35 @@ was correct or not.  To create this regressor, I would simply specify
 the list of fields, and `make_event_index` will label each combination
 of the two fields:
 
-	>> events = struct('condition', {'A' 'B' 'B' 'A' 'A' 'A' 'B'}, 'correct', {1 1 0 0 1 1 0});
-	>> disp_events(events)
-		condition correct 
-		A         1       
-		B         1       
-		B         0       
-		A         0       
-		A         1       
-		A         1       
-		B         0       
+```matlab
+>> events = struct('condition', {'A' 'B' 'B' 'A' 'A' 'A' 'B'}, 'correct', {1 1 0 0 1 1 0});
+>> disp_events(events)
+	condition correct 
+	A         1       
+	B         1       
+	B         0       
+	A         0       
+	A         1       
+	A         1       
+	B         0       
 
-	>> [index, levels] = make_event_index(events, {'condition' 'correct'})
+>> [index, levels] = make_event_index(events, {'condition' 'correct'})
 
-	index =
+index =
+        2
+	4
+	3
+	1
+	2
+	2
+	3
 
-  	    2
-		4
-		3
-		1
-		2
-		2
-		3
-
-	levels = 
-
-	    'A'    [0]
-		'A'    [1]
-		'B'    [0]
-		'B'    [1]
+levels = 
+    'A'    [0]
+    'A'    [1]
+    'B'    [0]
+    'B'    [1]
+```
 
 `make_event_index` automatically finds events corresponding to each
 conjunction of the two conditions (A-incorrect, A-correct,
