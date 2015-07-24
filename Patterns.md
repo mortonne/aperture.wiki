@@ -47,17 +47,21 @@ subjects.
 As with all toolbox operations, pattern operations can be run on all
 subjects in batch. Use `apply_to_pat` to do this. For example:
 
-	exp.subj = apply_to_pat(exp.subj, 'my_pat_name', @bin_pattern, {'eventbins', 'overall'});
+```matlab
+exp.subj = apply_to_pat(exp.subj, 'my_pat_name', @bin_pattern, {'eventbins', 'overall'});
+```
 
 Will run `bin_pattern` on each subject, with the pattern as the first
 input, and `'eventbins'` and `'overall'` as additional inputs. This is
 equivalent to running:
 
-	for i = 1:length(exp.subj)
-		pat = getobj(exp.subj(i), 'pat', 'my_pat_name');
-		pat = bin_pattern(pat, 'eventbins', 'overall');
-		exp.subj(i) = setobj(exp.subj(i), 'pat', pat);
-	end
+```matlab
+for i = 1:length(exp.subj)
+  pat = getobj(exp.subj(i), 'pat', 'my_pat_name');
+  pat = bin_pattern(pat, 'eventbins', 'overall');
+  exp.subj(i) = setobj(exp.subj(i), 'pat', pat);
+end
+```
 
 However, using `apply_to_pat`, rather than writing your own `for`
 loop, allows you to use the Mathworks distributed computing toolbox to
@@ -81,14 +85,15 @@ actual data. The pat object includes a reference to the pattern, which
 is normally stored on the hard drive, but may also be stored in a
 subfield called `mat`.
 
-| Field | Type | Description |
-| name | string | unique identifier for the pattern |
-| file | string | path to a MAT-file containing the pattern matrix |
-| source | string | identifier of the subject these data were collected from |
-| params | struct | (optional) structure containing the options used to create the pattern |
-| dim | struct | structure containing information about each dimension of the pattern (see below) |
-| modified | logical | (optional) indicates whether the pattern has been modified since it was last saved |
-| mat | numeric | (optional) when the pattern is stored in the workspace, it is placed here |
+Field    | Type    | Description
+-------- | ------- | -----------
+name     | string  | unique identifier for the pattern
+file     | string  | path to a MAT-file containing the pattern matrix
+source   | string  | identifier of the subject these data were collected from
+params   | struct  | (optional) structure containing the options used to create the pattern
+dim      | struct  | structure containing information about each dimension of the pattern (see below)
+modified | logical | (optional) indicates whether the pattern has been modified since it was last saved
+mat      | numeric | (optional) when the pattern is stored in the workspace, it is placed here
 
 ### Dimensions
 
@@ -102,12 +107,13 @@ detailed information. The dimensions are stored in pat.dim.ev,
 pat.dim.chan, pat.dim.time, and pat.dim.freq. The standard fields for
 any dimension are:
 
-| Field | Type | Description |
-| type | string | 'ev', 'chan', 'time', or 'freq' |
-| file | string | path to a MAT-file containing the full dimension structure |
-| len | numeric | integer giving the length of the dimension |
-| modified | logical | (optional) indicates whether the dimension has been modified since it was last saved |
-| mat | numeric | (optional) when the dimension structure is stored in the workspace, it is placed here |
+Field    | Type    | Description
+-------- | ------- | -----------
+type     | string  | 'ev', 'chan', 'time', or 'freq'
+file     | string  | path to a MAT-file containing the full dimension structure
+len      | numeric | integer giving the length of the dimension
+modified | logical | (optional) indicates whether the dimension has been modified since it was last saved
+mat      | numeric | (optional) when the dimension structure is stored in the workspace, it is placed here
 
 #### Events
 
@@ -121,19 +127,21 @@ such as trial, stimulus, etc.
 This dimension generally contains information about different
 electrodes. There are two required fields:
 
-| Field | Type | Description |
-| number | numeric | unique integer identifying the channel |
-| label | string | unique string identifier for the channel |
+Field  | Type    | Description
+------ | ------- | -----------
+number | numeric | unique integer identifying the channel
+label  | string  | unique string identifier for the channel
 
 #### Time
 
 This dimension describes times in milliseconds relative to the start
 of a given event. There are three required fields:
 
-| Field | Type | Description |
-| range | numeric | 1 X 2 array giving the start and end times of this time bin (start and end may be the same) |
-| avg | numeric | scalar giving the center of this time bin |
-| label | string | label for this time bin |
+Field | Type    | Description
+----- | ------- | -----------
+range | numeric | 1 X 2 array giving the start and end times of this time bin (start and end may be the same)
+avg   | numeric | scalar giving the center of this time bin
+label | string  | label for this time bin
 
 #### Frequency
 
