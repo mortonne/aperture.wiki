@@ -1,13 +1,15 @@
 # Exporting
 
 Aperture supports limited interfacing with other toolboxes:
-| Toolbox     | Common Uses |
-| EEGLAB      | Useful for visualizing data and running ICA |
-| Fieldtrip   | Provides advanced statistics |
-| MVPA        | Provides support for pattern classification |
-| R | Advanced univariate statistics for making stat maps |
-| `beh_toolbox` | Advanced analysis of memory experiments |
-| `eeg_toolbox` | Wavelet analysis |
+
+Toolbox       | Common Uses
+------------- | -----------
+EEGLAB        | Useful for visualizing data and running ICA
+Fieldtrip     | Provides advanced statistics
+MVPA          | Provides support for pattern classification
+R             | Advanced univariate statistics for making stat maps
+`beh_toolbox` | Advanced analysis of memory experiments
+`eeg_toolbox` | Wavelet analysis
 
 Use `pat2fieldtrip` and `pat2eeglab` to export a pattern object for
 use with fieldTrip or EEGLAB. The R statistics program can be used to
