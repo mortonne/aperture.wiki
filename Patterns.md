@@ -73,9 +73,6 @@ All toolbox operations function call to handle saving out pattern matrices and a
 
 ## Specification
 
-Here is the specification for patterns. Also see the downloads page
-for an example of a pattern that meets the specifications.
-
 Patterns consist of two parts: a `pat` object, which contains metadata
 about the pattern, including a name that identifies the pattern, and
 information about dimensions; and a pattern matrix, which contains the
