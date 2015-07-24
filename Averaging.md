@@ -2,7 +2,7 @@
 
 In the toolbox, event-related averages are calculated using
 `bin_pattern`, which averages subsets of events according to
-[Regressors regressor definitions].
+[regressor definitions](Regressors).
 
 # Averaging over subsets of events
 
