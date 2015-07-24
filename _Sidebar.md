@@ -1,6 +1,6 @@
 * [Welcome Page](Main)
 * [Installation](Installation)
-* [Tutorial](MainTutorial)
+* [Tutorial](IntroTutorial)
 * [Manual](Manual)
  * [Data Structures](DataStructures)
  * [Batch Processing](BatchProcessing)
