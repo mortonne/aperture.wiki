@@ -19,8 +19,7 @@ Add the toolbox your Matlab path using
 First, load some sample data. `get_sessdirs` will automatically find all each of the individual sessions:
 
 ```matlab
->> dataroot = '/data/eeg/scalp/ltp/catFR';
->> subj = get_sessdirs(dataroot, 'LTP*');
+>> subj = get_sessdirs([path to sample data], 'LTP*');
 ```
 
 subj is a vector structure with one element for each subject in the experiment.  Each subject object contains a sub-structure called "sess", which contains information about each session they have run.
