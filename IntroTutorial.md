@@ -8,7 +8,7 @@ report generation, will be added in the future.
 
 ## What you will need to start with
 
-You will need to install the toolbox and download some [sample data](ftp://guest@memory.psy.vanderbilt.edu/Public/sample_data.zip).
+You will need to install the toolbox and download some [sample data](ftp://memory.psy.vanderbilt.edu/Public/sample_data.zip).
 Add the toolbox your Matlab path using
 `addpath(genpath('path_to_project'))`.
 
