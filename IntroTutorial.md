@@ -1,12 +1,20 @@
-= eeg_ana Introductory Tutorial =
+# Aperture Introductory Tutorial
 
-== Introduction ==
+## Introduction
 
-This is a tutorial to introduce new users to the basic features of [[InternalWiki/eeg_ana_toolbox|eeg_ana]].  It's a work in progress; more sections, especially on report generation, will be added in the future.
+This is a tutorial to introduce new users to the basic features of
+Aperture.  It's a work in progress; more sections, especially on
+report generation, will be added in the future.
 
-== What you will need to start with ==
+## What you will need to start with
 
-First of all, you must have an account on rhino, since we're going to use data stored there.  This tutorial requires the unstable branch of eeg_toolbox (/home/svn/eeg/eeg_toolbox/branches/unstable), the trunk of eeg_ana (/home/svn/eeg/eeg_ana/trunk), and the trunk of beh_toolbox (/home/svn/matlab/beh_toolbox/trunk). Download each of these projects from SVN, and add each to your Matlab path using {{{addpath(genpath('path_to_project'))}}}.
+First of all, you must have an account on rhino, since we're going to
+use data stored there.  This tutorial requires the unstable branch of
+`eeg_toolbox` (/home/svn/eeg/eeg_toolbox/branches/unstable), the trunk
+of eeg_ana (/home/svn/eeg/eeg_ana/trunk), and the trunk of beh_toolbox
+(/home/svn/matlab/beh_toolbox/trunk). Download each of these projects
+from SVN, and add each to your Matlab path using
+{{{addpath(genpath('path_to_project'))}}}.
 
 == Tutorial ==
 
