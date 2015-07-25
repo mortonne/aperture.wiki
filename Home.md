@@ -2,4 +2,4 @@
 
 This wiki contains the latest documentation for the APERTURE toolbox.
 
-See the [Installation](Installation) page for instructions on installing the toolbox and dependencies, [Tutorials](Tutorials) to get started with common tasks, and the [Manual](Manual) for references about data structures and development.
+See the [Installation](Installation) page for instructions on installing the toolbox and dependencies, the [tutorial](IntroTutorial) to get started with common tasks, and the [Manual](Manual) for references about data structures and development.
