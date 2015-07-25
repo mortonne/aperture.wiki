@@ -1,4 +1,4 @@
-* [Welcome Page](Main)
+* [Welcome Page](Home)
 * [Installation](Installation)
 * [Tutorial](IntroTutorial)
 * [Manual](Manual)
