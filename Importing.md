@@ -1,1 +1,1 @@
-Data may be imported either from [raw continuous data](RawData), or from a standard segmented data format like that used by [EEGLAB] or [fieldTrip].
+Data may be imported either from [raw continuous data](RawImport), or from a standard segmented data format like that used by [EEGLAB](EEGLAB) or [fieldTrip](fieldTrip).
