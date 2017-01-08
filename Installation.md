@@ -10,6 +10,6 @@ For now, a version of all the dependencies (except LaTeX) are included with the 
 
 Download the toolbox, open MATLAB, and change into the main toolbox directory.  Then enter
 
-	init_eeg_ana
+	init_aperture
 
 to add the necessary directories to your path.
