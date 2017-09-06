@@ -85,26 +85,28 @@ Changes to the experiment object are saved using `update_exp`.  Before saving th
 update_exp: saved.
 ```
 
+(The next section is based on working with a larger sample dataset than the one at the link above, which already just contains 3 subjects. The example of getting a restricted set of subjects is left in below anyway, mainly to illustrate backing up the experiment struct.)
+
 For this example, let's just work with the first three subjects.  To easily filter the subjects, we can use `filtersubj`.  You input a numeric array, and it will return the subjects whose string identifiers contain the numbers:
 
 ```matlab
 >> exp.subj = filtersubj(exp.subj, 1:3);
 >> exp_disp(exp)
 Experiment name  Category Free Recall
-Filename         ~/results/catFR/exp.mat
-Last Saved       07-29-10_0014
+Filename         ~/results/catFR_test/exp.mat
+Last Saved       09-06-17_0041
 
-Subjects -                       [nSess x nChan]
-     1) LTP001                   [    4 x   129]
-     2) LTP002                   [    4 x   129]
-     3) LTP003                   [    4 x   129]
+Subjects -                                        [nSess x nChan]
+     1) LTP001                                    [    2 x   129]
+     2) LTP002                                    [    2 x   129]
+     3) LTP003                                    [    2 x   129]
 ```
 
 We can now save the filtered experiment object using `update_exp`.  The previous version of exp is backed up, so we can always go back to that if we need to.
 
 ```matlab
 >> exp = update_exp(exp, 'removed all but first three subjects');
-update_exp: backed up in exp_07-29-10_0015.mat...saved..
+update_exp: backed up in exp_09-06-17_0042.mat...saved.
 ```
 
 ### Importing experiment data
