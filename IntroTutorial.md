@@ -59,8 +59,8 @@ exp =
        experiment: 'Category Free Recall'
     recordingType: 'scalp'
              subj: [1×3 struct]
-           resDir: '~/results/catFR_test'
-             file: '~/results/catFR_test/exp.mat'
+           resDir: '~/results/catFR'
+             file: '~/results/catFR/exp.mat'
        lastUpdate: ''
 ```
 
@@ -69,13 +69,13 @@ You can use `exp_disp` to print a summary of the experiment:
 ```matlab
 >> exp_disp(exp)
 Experiment name  Category Free Recall
-Filename         ~/results/catFR_test/exp.mat
+Filename         ~/results/catFR/exp.mat
 Last Saved       
 
 Subjects -                                        [nSess x nChan]
-     1) LTP001                                    [    2 x   129]
-     2) LTP002                                    [    2 x   129]
-     3) LTP003                                    [    2 x   129]
+     1) LTP001                                    [    1 x   129]
+     2) LTP002                                    [    1 x   129]
+     3) LTP003                                    [    1 x   129]
 ```
 
 Changes to the experiment object are saved using `update_exp`.  Before saving the new version of exp, a backup is made with the timestamp of the update in `[res_dir]/exp_bak`.  If you make a mistake, you can load a previous version, then use `exp = update_exp(exp);` to make it the current version. Run `update_exp` now to save a copy before we start making changes; note that you can optionally specify a log message, to make it easier to figure out which backup to load if you ever have to revert to an older version of the experiment object (these messages can be viewed using exp_log).
@@ -93,13 +93,13 @@ For this example, let's just work with the first three subjects.  To easily filt
 >> exp.subj = filtersubj(exp.subj, 1:3);
 >> exp_disp(exp)
 Experiment name  Category Free Recall
-Filename         ~/results/catFR_test/exp.mat
-Last Saved       09-06-17_0041
+Filename         ~/results/catFR/exp.mat
+Last Saved       09-06-17_0131
 
 Subjects -                                        [nSess x nChan]
-     1) LTP001                                    [    2 x   129]
-     2) LTP002                                    [    2 x   129]
-     3) LTP003                                    [    2 x   129]
+     1) LTP001                                    [    1 x   129]
+     2) LTP002                                    [    1 x   129]
+     3) LTP003                                    [    1 x   129]
 ```
 
 We can now save the filtered experiment object using `update_exp`.  The previous version of exp is backed up, so we can always go back to that if we need to.
@@ -119,15 +119,12 @@ Each object has a "file" field, which contains the path to a .mat file that cont
 >> events_dir = fullfile(exp.resDir, 'beh', 'all');
 >> exp.subj = apply_to_subj(exp.subj, @import_events, {'all', events_dir});
 LTP001
-concatenating session events...0 1 
 ev object "all" created.
 LTP002
-concatenating session events...0 1 
 ev object "all" created.
 LTP003
-concatenating session events...0 1 
 ev object "all" created.
-apply_to_subj: finished: 0.80 seconds.
+apply_to_subj: finished: 0.31 seconds.
 ```
 
 Each subj object should now have an "ev" substructure.  Now events will show up in the experiment summary.
@@ -135,16 +132,16 @@ Each subj object should now have an "ev" substructure.  Now events will show up 
 ```matlab
 >> exp_disp(exp)
 Experiment name  Category Free Recall
-Filename         ~/results/catFR_test/exp.mat
-Last Saved       09-06-17_0042
+Filename         ~/results/catFR/exp.mat
+Last Saved       09-06-17_0131
 
 Subjects -                                        [nSess x nChan]
-     1) LTP001                                    [    2 x   129]
-     2) LTP002                                    [    2 x   129]
-     3) LTP003                                    [    2 x   129]
+     1) LTP001                                    [    1 x   129]
+     2) LTP002                                    [    1 x   129]
+     3) LTP003                                    [    1 x   129]
 
-Subject Events -                                  [   events]
-     1) all                                       [1544-1598]
+Subject Events -                                  [ events]
+     1) all                                       [775-829]
 ```
 
 The "Subject Events" section shows the "ev" objects and their names.  In this case, there is only one ev object named "all", but each subject can have many ev objects with different names.  For example, you might have one ev object for study events and another for recall events.  The output also shows the length of each events structure.  In this case, the three subjects have different numbers of events, so the range of lengths is displayed.
@@ -204,7 +201,7 @@ Since we have already imported channel data and events structures, we are ready 
 >> params.eventFilter = 'strcmp(type, ''WORD'')';
 ```
 
-These params tell `create_voltage_pattern` to use the events we added earlier under the name "all", and to only get voltage for the events that have type 'WORD', that is, word presentation events.
+These params tell `create_voltage_pattern` to use the events we added earlier under the name "all", and to only get voltage for the events that have type 'WORD', that is, word presentation events. The eventFilter is evaluated for each event, and if it evaluates to true, that event will be included. Arbitrary statements including multiple fields of the events struct can be used to filter events. See `inStruct` for details.
 
 To keep the patterns small for this example, we'll just look at four standard midline channels. To do this, we can specify a list of channel labels to include.
 
@@ -220,19 +217,19 @@ For the other parameters, we'll use the default values, which are listed in the 
 LTP001
 creating "volt_midline_chans" pattern from "all" events using voltage_pattern...
 channels: 11 129 62 75 
-pattern saved in ~/results/catFR_test/eeg/volt_midline_chans/patterns/pattern_volt_midline_chans_LTP001.mat.
+pattern saved in ~/results/catFR/eeg/volt_midline_chans/patterns/pattern_volt_midline_chans_LTP001.mat.
 LTP002
 creating "volt_midline_chans" pattern from "all" events using voltage_pattern...
 channels: 11 129 62 75 
-pattern saved in ~/results/catFR_test/eeg/volt_midline_chans/patterns/pattern_volt_midline_chans_LTP002.mat.
+pattern saved in ~/results/catFR/eeg/volt_midline_chans/patterns/pattern_volt_midline_chans_LTP002.mat.
 LTP003
 creating "volt_midline_chans" pattern from "all" events using voltage_pattern...
 channels: 11 129 62 75 
-pattern saved in ~/results/catFR_test/eeg/volt_midline_chans/patterns/pattern_volt_midline_chans_LTP003.mat.
-apply_to_subj: finished: 5.85 seconds.
+pattern saved in ~/results/catFR/eeg/volt_midline_chans/patterns/pattern_volt_midline_chans_LTP003.mat.
+apply_to_subj: finished: 5.94 seconds.
 ```
 
-Note: If you have a parallel config set up, you can set "dist" to 1 or 2 when calling `apply_to_subj`; this will run the subjects in parallel using a batch job or a parfor loop, respectively.  This can be useful if you are creating large patterns that take a long time to create, or if you have a large number of subjects.
+Note: If you have a parallel config set up, you can set the optional "dist" input to 1 or 2 when calling `apply_to_subj`; this will run the subjects in parallel using a batch job or a parfor loop, respectively.  This can be useful if you are creating large patterns that take a long time to create, or if you have a large number of subjects.
 
 Running `exp_disp` again, you should see the added patterns:
 
