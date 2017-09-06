@@ -8,7 +8,7 @@ report generation, will be added in the future.
 
 ## What you will need to start with
 
-You will need to [install](https://github.com/mortonne/aperture) the toolbox and download some [sample data](ftp://memory.psy.vanderbilt.edu/Public/sample_data.zip).
+You will need to [install](https://github.com/mortonne/aperture) the toolbox and download some [sample data](https://www.dropbox.com/sh/1grgjfzp5xz2k7d/AAAzMEu4mVsv9GXuJtXDPcdJa?dl=0).
 
 Some tools require EEGLAB and the Princeton MPVA Toolbox.
 
