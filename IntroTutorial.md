@@ -163,20 +163,21 @@ This should retrieve the ev object for LTP002 named "all".  The ev object is a s
 
 events = 
 
-1x2996 struct array with fields:
+  1×1598 struct array with fields:
+
     subject
     session
+    period
     trial
     type
     listtype
-    serialpos
-    category
-    resp
-    rt
     item
     itemno
+    category
+    serialpos
+    resp
+    rt
     recalled
-    intruded
     finalrecalled
     rectime
     intrusion
