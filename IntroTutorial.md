@@ -68,21 +68,13 @@ You can use `exp_disp` to print a summary of the experiment:
 ```matlab
 >> exp_disp(exp)
 Experiment name  Category Free Recall
-Filename         ~/results/catFR/exp.mat
+Filename         ~/results/catFR_test/exp.mat
 Last Saved       
 
-Subjects -                       [nSess x nChan]
-     1) LTP001                   [    4 x   129]
-     2) LTP002                   [    4 x   129]
-     3) LTP003                   [    4 x   129]
-     4) LTP004                   [    4 x   129]
-     5) LTP005                   [    4 x   129]
-     6) LTP006                   [    4 x   129]
-     7) LTP007                   [    4 x   129]
-     8) LTP008                   [    4 x   129]
-     9) LTP009                   [    1 x   129]
-
-...
+Subjects -                                        [nSess x nChan]
+     1) LTP001                                    [    2 x   129]
+     2) LTP002                                    [    2 x   129]
+     3) LTP003                                    [    2 x   129]
 ```
 
 Changes to the experiment object are saved using `update_exp`.  Before saving the new version of exp, a backup is made with the timestamp of the update in `[res_dir]/exp_bak`.  If you make a mistake, you can load a previous version, then use `exp = update_exp(exp);` to make it the current version. Run `update_exp` now to save a copy before we start making changes; note that you can optionally specify a log message, to make it easier to figure out which backup to load if you ever have to revert to an older version of the experiment object (these messages can be viewed using exp_log).
