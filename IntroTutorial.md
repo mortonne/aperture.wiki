@@ -310,4 +310,6 @@ ans =
     '/Users/morton/results/catFR_test/eeg/volt_midline_chans/reports/figs/volt_midline_chans_category_erp_LTP001_Oz'
 ```
 
-We can use the information in these fig objects to create a PDF report showing each subject's ERPs. (section under construction; in the meantime, see `create_pat_report` and `create_report`.)
+Each of the figures is saved as a .eps file by default (EPS is a vector format that can be edited in a graphics software such as Illustrator). The plotting functions in the toolbox can be used to quickly create many plots based on different channels, frequencies, etc. 
+
+If you have LaTeX installed, the information in these fig objects can be used to create a PDF report showing each subject's ERPs. (section under construction; in the meantime, see `create_pat_report` and `create_report`.)
