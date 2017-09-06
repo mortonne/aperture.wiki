@@ -119,15 +119,15 @@ Each object has a "file" field, which contains the path to a .mat file that cont
 >> events_dir = fullfile(exp.resDir, 'beh', 'all');
 >> exp.subj = apply_to_subj(exp.subj, @import_events, {'all', events_dir});
 LTP001
-concatenating session events...0 1 2 3 
+concatenating session events...0 1 
 ev object "all" created.
 LTP002
-concatenating session events...0 1 2 3 
+concatenating session events...0 1 
 ev object "all" created.
 LTP003
-concatenating session events...0 1 2 3 
+concatenating session events...0 1 
 ev object "all" created.
-apply_to_subj: finished: 4.28 seconds.
+apply_to_subj: finished: 0.80 seconds.
 ```
 
 Each subj object should now have an "ev" substructure.  Now events will show up in the experiment summary.
