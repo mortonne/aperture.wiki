@@ -151,13 +151,15 @@ The "Subject Events" section shows the "ev" objects and their names.  In this ca
 
 ### Working with events
 
-To load one of the events structures, we first need to get the corresponding ev object.  To specify the location of the desired ev object, we give obj_type, obj_name pairs:
+To load one of the events structures, we first need to get the corresponding ev object.  To specify the location of the desired ev object, we give obj_type, obj_name pairs to go through the hierarchy in the experiment struct. The following first accesses the 'LTP002' subject, then gets the 'all' events for that subject:
 
 ```matlab
 >> ev = getobj(exp, 'subj', 'LTP002', 'ev', 'all');
 ```
 
-This should retrieve the ev object for LTP002 named "all".  The ev object is a structure with fields giving basic information about the number of events, and where the events structure is stored.  To load the events structure, use get_mat:
+This should retrieve the ev object for LTP002 named "all".  All parts of the experiment struct are designed so they can be accessed in a similar way, specifying the type of thing you want to access (for example, events) and then the name (for example, the set of events named 'all').
+
+The ev object is a structure with fields giving basic information about the number of events, and where the events structure is stored.  To load the events structure, use get_mat:
 ```matlab
 >> events = get_mat(ev)
 
@@ -188,11 +190,11 @@ events =
     artifactMS
 ```
 
-The fields in events structures vary depending on the experiment, but all events structures should have "eegfile" and "eegoffset" fields. These fields contain information about where the EEG data corresponding to each behavioral event are stored. In the next section, we'll use this information to load EEG data. Also note the "type" field. This specifies whether each event is a study or recall event.
+The fields in events structures vary depending on the experiment, but to load raw EEG data using eeg_toolbox, all events structures should have "eegfile" and "eegoffset" fields. (Alternatively, segmented EEG data can be imported from EEGLAB or fieldTrip, though this that is not covered in this tutorial). These fields contain information about where the EEG data corresponding to each behavioral event are stored. In the next section, we'll use this information to load EEG data. Also note the "type" field. This specifies whether each event is a study or recall event.
 
 ### Creating a voltage pattern
 
-In eeg_ana, electrophysiological data is stored in a general type of object called a "pattern".  A pattern is just a matrix with a particular ordering of dimensions.  Information about what the dimensions correspond to, what options were used to create the pattern, and where the pattern matrix is saved are stored in pattern or "pat" objects, which are added to the experiment object. (Note: pat objects are similar to "EEG" structures in EEGLAB and "data" structures in fieldtrip; in fact, there are functions for exporting pat objects to these formats: pat2eeglab and pat2fieldtrip).
+In Aperture, electrophysiological data is stored in a general type of object called a "pattern".  A pattern is just a matrix with a particular ordering of dimensions.  Information about what the dimensions correspond to, what options were used to create the pattern, and where the pattern matrix is saved are stored in pattern or "pat" objects, which are added to the experiment object. (Note: pat objects are similar to "EEG" structures in EEGLAB and "data" structures in fieldtrip; in fact, there are functions for importing and exporting pat objects to these formats).
 
 Since we have already imported channel data and events structures, we are ready to create a pattern.  There are many options for creating patterns, listed in `create_voltage_pattern`.  This function is a wrapper around the eeg_toolbox function gete_ms, so it supports many of the same options.  Options are specified by setting fields in a structure called "params".  Any options not specified in the params structure are set to default values.  First, we need to specify which events should be included in the pattern.
 
