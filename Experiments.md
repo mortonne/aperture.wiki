@@ -3,7 +3,7 @@ experiment in a standard format. Once you have created an `exp`
 structure that points to your data, you can begin creating
 [Events](events) and [Patterns](patterns).
 
-An experiment struct can be created using `get_sessdirs` (if your data are in a experiment/subject/session directory structure) or using `create_exp`. See the [tutorial](https://github.com/mortonne/aperture/wiki/IntroTutorial) for an example of using `get_sessdirs` and [EEGLAB](https://github.com/mortonne/aperture/wiki/EEGLAB) for an example of using EEGLAB.
+An experiment struct can be created using `get_sessdirs` (if your data are in a experiment/subject/session directory structure) or using `create_exp`. See the [tutorial](https://github.com/mortonne/aperture/wiki/IntroTutorial) for an example of using `get_sessdirs` and [EEGLAB](https://github.com/mortonne/aperture/wiki/EEGLAB) for an example of using `create_exp`.
 
 A vector structure, `subj`, holds information about each subject that
 has run in the experiment so far. A sub-structure of each subj called
