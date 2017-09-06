@@ -135,16 +135,16 @@ Each subj object should now have an "ev" substructure.  Now events will show up 
 ```matlab
 >> exp_disp(exp)
 Experiment name  Category Free Recall
-Filename         ~/results/catFR/exp.mat
-Last Saved       07-29-10_0015
+Filename         ~/results/catFR_test/exp.mat
+Last Saved       09-06-17_0042
 
-Subjects -                       [nSess x nChan]
-     1) LTP001                   [    4 x   129]
-     2) LTP002                   [    4 x   129]
-     3) LTP003                   [    4 x   129]
+Subjects -                                        [nSess x nChan]
+     1) LTP001                                    [    2 x   129]
+     2) LTP002                                    [    2 x   129]
+     3) LTP003                                    [    2 x   129]
 
-Subject Events -                 [   events]
-     1) all                      [2738-2996]
+Subject Events -                                  [   events]
+     1) all                                       [1544-1598]
 ```
 
 The "Subject Events" section shows the "ev" objects and their names.  In this case, there is only one ev object named "all", but each subject can have many ev objects with different names.  For example, you might have one ev object for study events and another for recall events.  The output also shows the length of each events structure.  In this case, the three subjects have different numbers of events, so the range of lengths is displayed.
