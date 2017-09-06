@@ -187,7 +187,9 @@ events =
     artifactMS
 ```
 
-The fields in events structures vary depending on the experiment, but to load raw EEG data using eeg_toolbox, all events structures should have "eegfile" and "eegoffset" fields. (Alternatively, segmented EEG data can be imported from EEGLAB or fieldTrip, though this that is not covered in this tutorial). These fields contain information about where the EEG data corresponding to each behavioral event are stored. In the next section, we'll use this information to load EEG data. Also note the "type" field. This specifies whether each event is a study or recall event.
+The fields in events structures vary depending on the experiment, but to load raw EEG data using eeg_toolbox, all events structures should have "eegfile" and "eegoffset" fields. These fields contain information about where the EEG data corresponding to each behavioral event are stored. In the next section, we'll use this information to load EEG data. Also note the "type" field. This specifies whether each event is a study or recall event.
+
+Note: Alternatively, segmented EEG data can be imported from EEGLAB or fieldTrip, though this that is not covered in this tutorial. See the [EEGLAB](https://github.com/mortonne/aperture/wiki/EEGLAB) page in the manual for an example of an alternative way to create an experiment struct, and an example of importing data from EEGLAB.
 
 ### Creating a voltage pattern
 
