@@ -219,17 +219,17 @@ For the other parameters, we'll use the default values, which are listed in the 
 >> exp.subj = apply_to_subj(exp.subj, @create_voltage_pattern, {pat_name, params, pat_res_dir});
 LTP001
 creating "volt_midline_chans" pattern from "all" events using voltage_pattern...
-channels: 11 62 75 129 
-pattern saved in ~/results/catFR/eeg/volt_midline_chans/patterns/pattern_volt_midline_chans_LTP001.mat.
+channels: 11 129 62 75 
+pattern saved in ~/results/catFR_test/eeg/volt_midline_chans/patterns/pattern_volt_midline_chans_LTP001.mat.
 LTP002
 creating "volt_midline_chans" pattern from "all" events using voltage_pattern...
-channels: 11 62 75 129 
-pattern saved in ~/results/catFR/eeg/volt_midline_chans/patterns/pattern_volt_midline_chans_LTP002.mat.
+channels: 11 129 62 75 
+pattern saved in ~/results/catFR_test/eeg/volt_midline_chans/patterns/pattern_volt_midline_chans_LTP002.mat.
 LTP003
 creating "volt_midline_chans" pattern from "all" events using voltage_pattern...
-channels: 11 62 75 129 
-pattern saved in ~/results/catFR/eeg/volt_midline_chans/patterns/pattern_volt_midline_chans_LTP003.mat.
-apply_to_subj: finished: 45.90 seconds.
+channels: 11 129 62 75 
+pattern saved in ~/results/catFR_test/eeg/volt_midline_chans/patterns/pattern_volt_midline_chans_LTP003.mat.
+apply_to_subj: finished: 5.85 seconds.
 ```
 
 Note: If you have a parallel config set up, you can set "dist" to 1 or 2 when calling `apply_to_subj`; this will run the subjects in parallel using a batch job or a parfor loop, respectively.  This can be useful if you are creating large patterns that take a long time to create, or if you have a large number of subjects.
@@ -239,19 +239,19 @@ Running `exp_disp` again, you should see the added patterns:
 ```matlab
 >> exp_disp(exp)
 Experiment name  Category Free Recall
-Filename         ~/results/catFR/exp.mat
-Last Saved       07-29-10_0015
+Filename         ~/results/catFR_test/exp.mat
+Last Saved       
 
-Subjects -                       [nSess x nChan]
-     1) LTP001                   [    4 x   129]
-     2) LTP002                   [    4 x   129]
-     3) LTP003                   [    4 x   129]
+Subjects -                                        [nSess x nChan]
+     1) LTP001                                    [    1 x   129]
+     2) LTP002                                    [    1 x   129]
+     3) LTP003                                    [    1 x   129]
 
-Subject Events -                 [   events]
-     1) all                      [2738-2996]
+Subject Events -                                  [ events]
+     1) all                                       [775-829]
 
-Subject Patterns -               [events x  chans x   time x   freq]
-     1) volt_midline_chans       [  1152 x      4 x   1100 x      1]
+Subject Patterns -                                [events x  chans x   time x   freq]
+     1) volt_midline_chans                        [   384 x      4 x   1100 x      1]
 ```
 
 Note that the number of events in the pattern is different than the number of events in the source events structures.  This is because only the word presentation events were included.  Patterns have a fourth "frequency" dimension that is used in oscillatory power patterns, but is always of length one for voltage patterns, since they don't have a frequency dimension.
@@ -273,41 +273,41 @@ To create ERP plots for each subject's voltage pattern, we use `apply_to_pat`. I
 
 ```matlab
 >> params = struct('event_bins', 'category');
->> exp.subj = apply_to_pat(exp.subj, 'volt_midline_chans', @pat_erp, {'category_erp', params})
+>> exp.subj = apply_to_pat(exp.subj, 'volt_midline_chans', @pat_erp, {'category_erp', params});
 LTP001
-modifying pattern "volt_midline_chans"...updated.
 making 4 ERP plots from pattern volt_midline_chans...
 1 2 3 4 
 LTP002
-modifying pattern "volt_midline_chans"...updated.
 making 4 ERP plots from pattern volt_midline_chans...
 1 2 3 4 
 LTP003
-modifying pattern "volt_midline_chans"...updated.
 making 4 ERP plots from pattern volt_midline_chans...
 1 2 3 4 
-apply_to_subj: finished: 63.12 seconds..
+apply_to_subj: finished: 10.65 seconds.
 ```
 
-Don't be alarmed by the messages saying that the pattern is being modified; this modification is temporary, and doesn't change the patterns on disk or on the output experiment object.  Each pattern object should now have a fig object name "category_erp" attached to it, containing paths to one figure for each channel:
+Each pattern object should now have a fig object name "category_erp" attached to it, containing paths to one figure for each channel:
 
 ```matlab
 >> fig = getobj(exp, 'subj', 'LTP001', 'pat', 'volt_midline_chans', 'fig', 'category_erp')
 
 fig = 
 
+  struct with fields:
+
       name: 'category_erp'
-      file: {1x4 cell}
+      file: {1×4 cell}
     source: 'volt_midline_chans'
 >> [fig.file]'
 
-ans = 
+ans =
 
-    './figs/volt_midline_chans_category_erp_LTP001_e1c1.eps'
-    './figs/volt_midline_chans_category_erp_LTP001_e1c2.eps'
-    './figs/volt_midline_chans_category_erp_LTP001_e1c3.eps'
-    './figs/volt_midline_chans_category_erp_LTP001_e1c4.eps'
-    './figs/volt_midline_chans_category_erp_LTP001_e1c5.eps'
+  4×1 cell array
+
+    '/Users/morton/results/catFR_test/eeg/volt_midline_chans/reports/figs/volt_midline_chans_category_erp_LTP001_Fz'
+    '/Users/morton/results/catFR_test/eeg/volt_midline_chans/reports/figs/volt_midline_chans_category_erp_LTP001_Cz'
+    '/Users/morton/results/catFR_test/eeg/volt_midline_chans/reports/figs/volt_midline_chans_category_erp_LTP001_Pz'
+    '/Users/morton/results/catFR_test/eeg/volt_midline_chans/reports/figs/volt_midline_chans_category_erp_LTP001_Oz'
 ```
 
 We can use the information in these fig objects to create a PDF report showing each subject's ERPs. (section under construction; in the meantime, see `create_pat_report` and `create_report`.)
