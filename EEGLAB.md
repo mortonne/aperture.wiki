@@ -9,12 +9,16 @@ Information about subjects can be imported using
 Alternatively, you can create an experiment object manually.  If there are
 three subjects (named subj00, subj02, and subj05), you can create a basic experiment object as follows:
 
-	subj_ids = {'subj00' 'subj02' 'subj05'};
-        exp = create_exp('mystudy', 'mystudy_results_dir', subj_ids);
+```matlab
+subj_ids = {'subj00' 'subj02' 'subj05'};
+exp = create_exp('mystudy', 'mystudy_results_dir', subj_ids);
+```
 
 Once you have an experiment object, `set_obj` can be used to add your
 pattern objects, e.g.
 
-	exp = setobj(exp, 'subj', 'subj00', 'pat', my_pat_object);
+```matlab
+exp = setobj(exp, 'subj', 'subj00', 'pat', my_pat_object);
+```
 
 to add `my_pat_object` to subj00.
