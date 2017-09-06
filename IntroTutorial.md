@@ -54,12 +54,13 @@ Next, we need to specify a directory to save our results in.  Information about 
 
 exp = 
 
+  struct with fields:
+
        experiment: 'Category Free Recall'
     recordingType: 'scalp'
-             subj: [1x46 struct]
-           resDir: '~/results/catFR'
-             file: '~/results/catFR/exp.mat'
-          useLock: 0
+             subj: [1×3 struct]
+           resDir: '~/results/catFR_test'
+             file: '~/results/catFR_test/exp.mat'
        lastUpdate: ''
 ```
 
