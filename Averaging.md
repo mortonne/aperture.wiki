@@ -2,7 +2,7 @@
 
 In the toolbox, event-related averages are calculated using
 `bin_pattern`, which averages subsets of events according to
-[regressor definitions](Regressors).
+[Regressors](https://github.com/mortonne/aperture/wiki/Regressors#regressors).
 
 # Averaging over subsets of events
 
