@@ -2,7 +2,7 @@
 
 In the toolbox, event-related averages are calculated using
 `bin_pattern`, which averages subsets of events according to
-[Regressors](https://github.com/mortonne/aperture/wiki/Regressors#regressors).
+[Regressors](https://github.com/mortonne/aperture/wiki/Regressors).
 
 # Averaging over subsets of events
 
@@ -13,7 +13,7 @@ multiple channels in a region of interest (ROI).
 
 To average over events, you must specify which subsets of events you
 want to average over.  There are various ways of specifying subsets of
-events, many of which are described in the [Regressors regressors]
+events, many of which are described in the [Regressors](https://github.com/mortonne/aperture/wiki/Regressors#regressors)
 section.  The simplest example is averaging over all events in a
 pattern; this is accomplished by setting `eventbins` to 'overall';
 this puts all events into one "bin".  All events in a given bin will
