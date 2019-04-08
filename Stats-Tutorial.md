@@ -1,4 +1,4 @@
-TODO: make data for this example publicly available.
+TODO: make data for this example publicly available, test everything, embed sample plots.
 
 # Calculating event-related potentials
 
