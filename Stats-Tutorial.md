@@ -28,9 +28,9 @@ We first indicate the subjects to include, followed by the name of the pattern t
 
 # Group-level statistics
 
-Now that we have a pattern with data from all subjects, we can use `pattern_statmap` to run a statistical test on each channel and time point. Type `help pattern_statmap` to see all of the options for this function. It's a little complicated to call, but very powerful as it can run many different types of statistical tests.
+Now that we have a pattern with data from all subjects, we can use `pattern_statmap` to run a statistical test on each channel and time point. Type `help pattern_statmap` to see all of the options for this function. It's a little complicated to call, but very powerful as it can run many different types of statistical tests. It's also designed to be extensible; by writing your own function in the correct template (see `f_stat` in the `pattern_statmap` documentation), you can design virtually any statistical test you want and have Aperture manage running the test on each channel and time point in your pattern, saving in a standard format, and plotting the results using topo plots, ERP plots, etc.
 
-We'll use `stat_paired_ttest`, which takes two inputs: the subject code and a grouping variable. Here, we use the 'subject' field; in our patterns, the events have a field indicating the subject code for each participant. As before, we also indicate the 'recalled' field. These event fields indicate that we should calculate the difference between the recalled and forgotten items, separately for each subject.
+In this example, we'll use the existing `stat_paired_ttest` function, which takes two inputs: the subject code and a grouping variable. Here, we use the 'subject' field; in our patterns, the events have a field indicating the subject code for each participant. As before, we also indicate the 'recalled' field. These event fields indicate that we should calculate the difference between the recalled and forgotten items, separately for each subject.
 
 Next, we specify the function to run. We can pass any function we want by prepending `@` to it, so here we use `@stat_paired_ttest`. This function will be run on every combination of channels and time points in the pattern. The next input allows us to add optional additional inputs to the stats function; here, we don't need to add anything else, so we just use `{}` to indicate no extra inputs.
 
@@ -42,7 +42,7 @@ pat = pattern_statmap(pat, {'subject' 'recalled'}, @stat_paired_ttest, {}, 'sme'
 
 # Topographical significance plot
 
-If our pattern has electrode location information, we can make a topo plot of the results. We'll use the 'event_bins' input to indicate that we want to display average voltage at each electrode. We also specify a 'fig_name' to store figure information under. Finally, we specify that we want to plot statistics calculated in the last step and saved under 'sme'. We use the multiple-comparisons correction method of 'fdr' when determining significance.
+If our pattern has electrode location information, we can make a topo plot of the results. We'll use the 'event_bins' input to indicate that we want to display average voltage at each electrode. We also specify a 'fig_name' to store figure information under. Finally, we specify that we want to plot statistics calculated in the last step and saved under 'sme'. We use the multiple-comparisons correction method of 'fdr' when determining significance. This will determine which electrodes are marked as significant in the plot.
 
 ```matlab
 pat = pat_plottopo(pat, 'erptopo_sme', 'event_bins', 'recalled', ...
