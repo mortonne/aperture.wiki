@@ -14,7 +14,7 @@ The `bin_pattern` function is used for calculations that bin information across 
 
 Note that we could have saved this with any name we want using the 'save_as' input; here, we call it 'temp' to indicate that this is a temporary pattern that we're okay with overwriting in the future. We also use the 'overwrite' parameter to indicate that any existing patterns with that name should be overwritten. In general, Aperture will not overwrite existing patterns unless we specifically say otherwise.
 
-# Group-level statistics
+# Creating a group pattern
 
 We've now created average patterns for each individual subject. Often we want to next test whether an effect is reliable across subjects. Here, we'll use a paired t-test to test, for each channel and time point, whether there is a voltage difference during study based on whether an item will later be recalled or not recalled.
 
@@ -25,6 +25,8 @@ pat = cat_all_subj_patterns(exp.subj, 'temp', 'ev', 'save_mats', false);
 ```
 
 We first indicate the subjects to include, followed by the name of the pattern to concatenate. We then indicate the dimension to concatenate along (here, 'ev' to indicate the events dimension). Setting 'save_mats' to `false` indicates that we don't want to save this new pattern to disk, but instead to just keep it in memory for now.
+
+# Group-level statistics
 
 Now that we have a pattern with data from all subjects, we can use `pattern_statmap` to run a statistical test on each channel and time point. Type `help pattern_statmap` to see all of the options for this function. It's a little complicated to call, but very powerful as it can run many different types of statistical tests.
 
