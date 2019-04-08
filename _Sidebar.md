@@ -1,6 +1,6 @@
 * [Welcome Page](Home)
 * [Installation](Installation)
-* [Tutorial](IntroTutorial)
+* [Tutorials](Tutorials)
 * [Manual](Manual)
   * [Data Structures](DataStructures)
     * [Experiments](Experiments)
